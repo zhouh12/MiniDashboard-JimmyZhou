@@ -1,5 +1,9 @@
 # Mini Dashboard (WPF + .NET Web API)
 
+
+https://github.com/user-attachments/assets/3c5c2d5b-2348-4ef1-8acf-76ac2643d54d
+
+
 A clean, modular .NET solution featuring a WPF MVVM desktop application and a .NET Web API backend.
 
 ## Project Structure
