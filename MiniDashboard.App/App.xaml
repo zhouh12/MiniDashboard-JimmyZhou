@@ -1,0 +1,91 @@
+<Application x:Class="MiniDashboard.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MiniDashboard.App">
+    <Application.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+        <!-- Ink on Chain Inspired Palette -->
+        <Color x:Key="InkPrimaryColor">#1650D0</Color>
+        <Color x:Key="InkSecondaryColor">#E6EEFF</Color>
+        <Color x:Key="InkHeaderBgColor">#F1F4F9</Color>
+        <Color x:Key="InkPageBgColor">#F8F9FA</Color>
+        <Color x:Key="InkBorderColor">#E9ECEF</Color>
+        <Color x:Key="InkTextColor">#101112</Color>
+        <Color x:Key="InkMutedTextColor">#6A737D</Color>
+        <Color x:Key="InkSuccessColor">#00A368</Color>
+
+        <SolidColorBrush x:Key="InkPrimaryBrush" Color="{StaticResource InkPrimaryColor}" />
+        <SolidColorBrush x:Key="InkSecondaryBrush" Color="{StaticResource InkSecondaryColor}" />
+        <SolidColorBrush x:Key="InkHeaderBgBrush" Color="{StaticResource InkHeaderBgColor}" />
+        <SolidColorBrush x:Key="InkPageBgBrush" Color="{StaticResource InkPageBgColor}" />
+        <SolidColorBrush x:Key="InkBorderBrush" Color="{StaticResource InkBorderColor}" />
+        <SolidColorBrush x:Key="InkTextBrush" Color="{StaticResource InkTextColor}" />
+        <SolidColorBrush x:Key="InkMutedTextBrush" Color="{StaticResource InkMutedTextColor}" />
+        <SolidColorBrush x:Key="InkSuccessBrush" Color="{StaticResource InkSuccessColor}" />
+
+        <!-- Styles -->
+        <Style x:Key="InkButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource InkPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="6"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+
+        <Style x:Key="InkDataGridStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InkBorderBrush}"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource InkBorderBrush}"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="RowHeight" Value="48"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="White"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource InkHeaderBgBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource InkMutedTextBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InkBorderBrush}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource InkSecondaryBrush}"/>
+                    <Setter Property="Foreground" Value="{StaticResource InkPrimaryBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type DataGridCell}">
+                        <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderThickness="0">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Application.Resources>
+</Application>
